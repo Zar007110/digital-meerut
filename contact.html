@@ -1,391 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digitics</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact – Digital Meerut</title>
+<meta name="description" content="Write to Digital Meerut: story ideas, advertising, feedback and collaborations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Noto+Serif+Devanagari:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fcfbf9; --ink:#171a2b; --ink2:#5a6075; --ball:#c8312b; --willow:#e1b66f;
+  --sky:#e6edf7; --deep:#171a2b; --line:#e0e2ea; --card:#fff;
+  --head:"Noto Serif Devanagari",Georgia,serif; --body:"Mukta",system-ui,sans-serif;
+  --max:1200px; --gap:clamp(16px,2.6vw,32px);
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#10131f;--ink:#f3f4f9;--ink2:#a7aec6;--sky:#1a2136;--line:#2a3350;--card:#161b2c;--willow:#e8c786}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.65;font-size:17px}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ball);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.25;font-weight:800}
+.meta{font-size:14px;color:var(--ink2)}
 
-    <!-- libraries CSS -->
-    <link rel="stylesheet" href="assets/icon/flaticon_digicom.css">
-    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
-    <link rel="stylesheet" href="assets/vendor/splide/splide.min.css">
-    <link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css">
-    <link rel="stylesheet" href="assets/vendor/animate-wow/animate.min.css">
+header.top{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;font-size:clamp(21px,4.5vw,28px);letter-spacing:-.5px}
+.ball{width:34px;height:34px;border-radius:50%;background:var(--ball);position:relative;flex:none}
+.ball::before,.ball::after{content:"";position:absolute;left:5px;right:5px;border-top:2px dashed #fff}
+.ball::before{top:11px}.ball::after{top:20px}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a{font-weight:500;font-size:16px;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--ball)}
+.subscribe{background:var(--ink);color:var(--paper);padding:9px 20px;border-radius:99px;font-weight:700;font-size:15px}
+.subscribe:hover{background:var(--ball);color:#fff}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;color:var(--ink);cursor:pointer}
+.stitch{border-top:3px dashed var(--ball);opacity:.8}
 
-    <!-- custom CSS -->
-    <link rel="stylesheet" href="assets/css/style.css">
+/* contact */
+.intro{padding:clamp(36px,7vw,80px) 0 clamp(20px,4vw,40px);max-width:760px}
+.intro h1{font-size:clamp(34px,6.4vw,62px);letter-spacing:-1.2px;margin-bottom:14px}
+.intro p{font-size:clamp(17px,2.2vw,20px);color:var(--ink2)}
+.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(24px,5vw,64px);padding-bottom:clamp(40px,7vw,80px)}
+form.contact{display:grid;gap:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+textarea{min-height:170px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--ball)}
+.hp{position:absolute;left:-9999px}
+.send{justify-self:start;background:var(--ball);color:#fff;border:0;padding:14px 32px;border-radius:99px;font:inherit;font-weight:700;cursor:pointer}
+.send:hover{background:#a8231d}
+.status{font-weight:500;min-height:24px}
+.status.ok{color:#1c7a4f}.status.err{color:var(--ball)}
+aside.info{background:var(--sky);border-radius:14px;padding:clamp(22px,3.4vw,36px);align-self:start}
+aside.info h2{font-size:22px;margin-bottom:16px}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-of-type{border:0}
+.item h3{font-size:16px;margin-bottom:2px}
+.item a:hover,.item p a:hover{color:var(--ball)}
+.topics{margin-top:clamp(10px,3vw,24px);display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);padding-bottom:clamp(40px,7vw,80px)}
+.topics div{border-top:3px dashed var(--ball);padding-top:14px}
+.topics h3{font-size:19px;margin-bottom:6px}
+.topics p{color:var(--ink2);font-size:16px}
+
+footer{background:var(--paper);border-top:1px solid var(--line);padding:44px 0 26px;font-size:15px;color:var(--ink2)}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:var(--gap)}
+footer h4{color:var(--ink);font-size:16px;margin-bottom:10px}
+footer li{list-style:none;margin:6px 0}
+footer a:hover{color:var(--ball)}
+.copy{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;font-size:13px}
+
+@media (max-width:980px){
+  nav{display:none;position:absolute;left:0;right:0;top:68px;background:var(--paper);border-bottom:1px solid var(--line);padding:8px clamp(16px,3vw,32px) 18px}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:0}
+  nav a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+  .menu-btn{display:block}
+  .layout{grid-template-columns:1fr}
+  .topics{grid-template-columns:1fr 1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .subscribe{display:none}
+  .row,.topics{grid-template-columns:1fr}
+  .send{width:100%;justify-self:stretch}
+  .fgrid{grid-template-columns:1fr}
+}
+</style>
 </head>
-
 <body>
-    <div class="preloader" id="preloader">
-        <div class="loader"></div>
-    </div>
 
-    <!-- SIDEBAR SECTION START -->
-    <div class="ul-sidebar">
-        <!-- header -->
-        <div class="ul-sidebar-header">
-            <div class="ul-sidebar-header-logo">
-                <a href="index.html">
-                    <img src="assets/img/logo.svg" alt="logo" class="logo">
-                </a>
-            </div>
-            <!-- sidebar closer -->
-            <button class="ul-sidebar-closer"><i class="flaticon-close-1"></i></button>
-        </div>
+<header class="top">
+ <div class="wrap bar">
+  <a class="logo" href="digitalmeerut-magazine.html" aria-label="Digital Meerut home"><span class="ball" aria-hidden="true"></span>Digital Meerut</a>
+  <nav id="nav" aria-label="Main"><ul>
+   <li><a href="digitalmeerut-magazine.html#features">Features</a></li><li><a href="digitalmeerut-magazine.html#food">Food</a></li><li><a href="digitalmeerut-magazine.html#heritage">Heritage</a></li>
+   <li><a href="digitalmeerut-magazine.html#craft">Craft</a></li><li><a href="digitalmeerut-magazine.html#people">People</a></li><li><a href="contact.html" aria-current="page">Contact</a></li>
+  </ul></nav>
+  <a class="subscribe" href="digitalmeerut-magazine.html#subscribe">Subscribe</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav" id="mb">Menu</button>
+ </div>
+</header>
+<div class="stitch"></div>
 
-        <div class="ul-sidebar-header-nav-wrapper d-block d-lg-none"></div>
+<main class="wrap">
+ <section class="intro">
+  <h1>Write to us</h1>
+  <p>Have a story idea, a photo of old Meerut or a question about advertising? Send a note and we’ll reply within two working days.</p>
+ </section>
 
+ <div class="layout">
+  <form class="contact" id="cf" data-endpoint="" novalidate>
+   <div class="row">
+    <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+    <div><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+   </div>
+   <div class="row">
+    <div><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+    <div><label for="topic">What is this about?</label>
+     <select id="topic" name="topic"><option>Story idea</option><option>Advertising</option><option>Write for us</option><option>Feedback</option><option>Something else</option></select></div>
+   </div>
+   <div><label for="msg">Message</label><textarea id="msg" name="message" required></textarea></div>
+   <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <button class="send" type="submit">Send message</button>
+   <p class="status" id="st" role="status" aria-live="polite"></p>
+  </form>
 
-        <!-- sidebar footer -->
-        <div class="ul-sidebar-footer">
-            <span class="ul-sidebar-footer-title">Follow us</span>
+  <aside class="info" aria-label="Contact details">
+   <h2>Contact details</h2>
+   <div class="item"><h3>Email</h3><p><a href="mailto:hello@digitalmeerut.com">hello@digitalmeerut.com</a></p></div>
+   <div class="item"><h3>Phone / WhatsApp</h3><p><a href="tel:+910000000000">+91 00000 00000</a></p></div>
+   <div class="item"><h3>Office</h3><p>Digital Meerut, Meerut, Uttar Pradesh, India</p></div>
+   <div class="item"><h3>Hours</h3><p>Monday to Saturday, 10 am to 6 pm</p></div>
+   <div class="item"><h3>Follow</h3><p><a href="#">Instagram</a> · <a href="#">Facebook</a> · <a href="#">YouTube</a></p></div>
+  </aside>
+ </div>
 
-            <div class="ul-sidebar-footer-social">
-                <a href="#"><i class="flaticon-facebook"></i></a>
-                <a href="#"><i class="flaticon-twitter"></i></a>
-                <a href="#"><i class="flaticon-instagram"></i></a>
-                <a href="#"><i class="flaticon-linkedin-big-logo"></i></a>
-            </div>
-        </div>
-    </div>
-    <!-- SIDEBAR SECTION END -->
+ <section class="topics" aria-label="Ways to work with us">
+  <div><h3>Pitch a story</h3><p>Send a short outline, your name and two lines about why Meerut readers should care.</p></div>
+  <div><h3>Advertise</h3><p>Ask for our media kit, issue calendar and sponsored-feature options.</p></div>
+  <div><h3>Share photos</h3><p>Old or new, we love images of the city. Tell us who took them and where.</p></div>
+ </section>
+</main>
 
-    <!-- SEARCH MODAL SECTION START -->
-    <div class="ul-search-form-wrapper flex-grow-1 flex-shrink-0">
-        <button class="ul-search-closer"><i class="flaticon-close-1"></i></button>
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <div><h4>Digital Meerut</h4><p>A digital magazine of stories, people and places from Meerut.</p></div>
+   <div><h4>Read</h4><ul><li><a href="digitalmeerut-magazine.html#features">Features</a></li><li><a href="digitalmeerut-magazine.html#food">Food</a></li><li><a href="digitalmeerut-magazine.html#heritage">Heritage</a></li><li><a href="digitalmeerut-magazine.html#craft">Craft</a></li></ul></div>
+   <div><h4>Magazine</h4><ul><li><a href="#">About</a></li><li><a href="#">Back issues</a></li><li><a href="contact.html">Write for us</a></li><li><a href="contact.html">Advertise</a></li></ul></div>
+   <div><h4>Follow</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">YouTube</a></li><li><a href="#">WhatsApp channel</a></li></ul></div>
+  </div>
+  <p class="copy">© <span id="yr"></span> Digitalmeerut.com. All rights reserved.</p>
+ </div>
+</footer>
 
-        <form action="#" class="ul-search-form">
-            <div class="ul-search-form-right">
-                <input type="search" name="search" id="ul-search" placeholder="Search Here">
-                <button type="submit"><span class="icon"><i class="flaticon-search"></i></span></button>
-            </div>
-        </form>
-    </div>
-    <!-- SEARCH MODAL SECTION END -->
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+var mb=document.getElementById('mb'),nav=document.getElementById('nav');
+mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
 
-    <!-- HEADER SECTION START -->
-    <header class="ul-header wow animate__slideInDown">
-        <div class="ul-header-bottom to-be-sticky wow animate__slideInDown">
-            <div class="ul-header-bottom-wrapper ul-header-container">
-                <div class="logo-container">
-                    <a href="index.html" class="d-inline-block"><img src="assets/img/logo.svg" alt="logo" class="logo"></a>
-                </div>
-
-                <div class="ul-header-bottom-right">
-                    <!-- header nav -->
-                    <div class="ul-header-nav-wrapper">
-                        <div class="to-go-to-sidebar-in-mobile">
-                            <nav class="ul-header-nav">
-                                <div class="has-sub-menu">
-                                    <a role="button">Home</a>
-
-                                    <div class="ul-header-submenu">
-                                        <ul>
-                                            <li><a href="index.html">Home 1</a></li>
-                                            <li><a href="index-2.html">Home 2</a></li>
-                                            <li><a href="index-3.html">Home 3</a></li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <a href="about.html">About</a>
-                                <div class="has-sub-menu">
-                                    <a role="button">Services</a>
-
-                                    <div class="ul-header-submenu">
-                                        <ul>
-                                            <li><a href="services.html">Services</a></li>
-                                            <li><a href="service-details.html">Service Details</a></li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="has-sub-menu">
-                                    <a role="button">Pages</a>
-
-                                    <div class="ul-header-submenu">
-                                        <ul>
-                                            <li><a href="projects.html">Projects</a></li>
-                                            <li><a href="project-details.html">Project Details</a></li>
-                                            <li><a href="team.html">Team</a></li>
-                                            <li><a href="team-details.html">Team Member Details</a></li>
-                                            <li><a href="pricing.html">Pricing Plans</a></li>
-                                            <li><a href="faq.html">FAQs</a></li>
-                                            <li><a href="404.html">404</a></li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="has-sub-menu">
-                                    <a role="button">Blog</a>
-
-                                    <div class="ul-header-submenu">
-                                        <ul>
-                                            <li><a href="blog.html">Blogs</a></li>
-                                            <li><a href="blog-2.html">Blogs Layout 2</a></li>
-                                            <li><a href="blog-details.html">Blog Details</a></li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <a href="contact.html" class="active">Contact</a>
-                            </nav>
-                        </div>
-                    </div>
-
-                    <button class="ul-header-search-opener"><i class="flaticon-search"></i></button>
-                    <a href="contact.html" class="ul-btn d-sm-inline-flex d-xxs-none"><span>Get in Touch <i class="flaticon-top-right"></i></span></a>
-                    <button class="ul-header-sidebar-opener d-lg-none d-inline-flex"><i class="flaticon-right-arrow"></i></button>
-                </div>
-            </div>
-        </div>
-    </header>
-    <!-- HEADER SECTION END -->
-
-
-    <main>
-        <!-- BREADCRUMBS SECTION START -->
-        <section class="ul-breadcrumb ul-section-spacing">
-            <div class="ul-container">
-                <ul class="ul-breadcrumb-nav">
-                    <li><a href="index.html">Home</a></li>
-                    <li><span class="separator"><i class="flaticon-right"></i></span></li>
-                    <li>Contact Us</li>
-                </ul>
-                <h2 class="ul-breadcrumb-title">Contact Us</h2>
-            </div>
-        </section>
-        <!-- BREADCRUMBS SECTION END -->
-
-
-        <!-- CONTACT INFO SECTION START -->
-        <div class="ul-section-spacing ul-container">
-            <div class="ul-contact-infos">
-                <!-- single contact info -->
-                <div class="ul-contact-info">
-                    <div class="icon"><i class="flaticon-location"></i></div>
-                    <div class="txt">
-                        <h6 class="title">Our Address</h6>
-                        <p class="descr mb-0">2715 Ash Dr. San Jose, South Dakota 83475</p>
-                    </div>
-                </div>
-
-                <!-- single contact info -->
-                <div class="ul-contact-info">
-                    <div class="icon"><i class="flaticon-email"></i></div>
-                    <div class="txt">
-                        <h6 class="title">Email Address</h6>
-                        <p class="descr mb-0">
-                            <a href="mailto:info@ticstube.com">info@ticstube.com</a>
-                            <a href="mailto:contact@ticstube.com">contact@ticstube.com</a>
-                        </p>
-                    </div>
-                </div>
-
-                <!-- single contact info -->
-                <div class="ul-contact-info">
-                    <div class="icon"><i class="flaticon-customer-support"></i></div>
-                    <div class="txt">
-                        <h6 class="title">Hours of Operation</h6>
-                        <p class="descr mb-0">
-                            <span>Sunday-Fri: 9 AM – 6 PM</span><br>
-                            <span>Saturday: 9 AM – 4 PM</span>
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- CONTACT INFO SECTION END -->
-
-
-        <!-- CONTACT MAP -->
-        <div class="ul-contact-map">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d8684.030842913655!2d90.36627512368048!3d23.776418440774698!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b8f3f608843b%3A0xf2c71ff392721324!2sLiberation%20War%20Museum!5e0!3m2!1sen!2sbd!4v1730028096808!5m2!1sen!2sbd" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
-
-
-        <!-- CONTACT FORM -->
-        <div class="ul-contact-from-section">
-            <div class="ul-contact-form-2-container">
-                <h3 class="ul-contact-form-2-container__title">Get in Touch</h3>
-                <form action="#" class="ul-contact-form-2">
-                    <div class="grid">
-                        <!-- firstname -->
-                        <div class="form-group">
-                            <div class="position-relative">
-                                <input type="text" name="firstname" id="firstname" placeholder="First Name">
-                                <span class="field-icon"><i class="flaticon-user"></i></span>
-                            </div>
-                        </div>
-
-                        <!-- lastname -->
-                        <div class="form-group">
-                            <div class="position-relative">
-                                <input type="text" name="lastname" id="lastname" placeholder="Last Name">
-                                <span class="field-icon"><i class="flaticon-user"></i></span>
-                            </div>
-                        </div>
-
-                        <!-- phone -->
-                        <div class="form-group">
-                            <div class="position-relative">
-                                <input type="tel" name="phone-number" id="phone-number" placeholder="Phone Number">
-                                <span class="field-icon"><i class="flaticon-telephone-1"></i></span>
-                            </div>
-                        </div>
-                        <!-- email -->
-                        <div class="form-group">
-                            <div class="position-relative">
-                                <input type="email" name="email" id="email" placeholder="Enter Email Address">
-                                <span class="field-icon"><i class="flaticon-email"></i></span>
-                            </div>
-                        </div>
-                        <!-- message -->
-                        <div class="form-group">
-                            <div class="position-relative">
-                                <textarea name="message" id="message" placeholder="Write Message..."></textarea>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- submit btn -->
-                    <button type="submit">Send Message</button>
-                </form>
-            </div>
-        </div>
-    </main>
-
-
-    <!-- FOOTER SECTION START -->
-    <footer class="ul-footer">
-        <!-- footer top -->
-        <div class="ul-footer-top">
-            <div class="ul-container">
-                <div class="ul-footer-top-contact-infos">
-                    <!-- single info -->
-                    <div class="ul-footer-top-logo">
-                        <a href="index.html"><img src="assets/img/logo-white.svg" alt="logo"></a>
-                        <div class="ul-footer-socials">
-                            <a href="#"><i class="flaticon-facebook-app-symbol"></i></a>
-                            <a href="#"><i class="flaticon-twitter"></i></a>
-                            <a href="#"><i class="flaticon-linkedin-big-logo"></i></a>
-                            <a href="#"><i class="flaticon-instagram"></i></a>
-                        </div>
-                    </div>
-
-                    <!-- single info -->
-                    <div class="ul-footer-top-contact-info">
-                        <!-- icon -->
-                        <div class="ul-footer-top-contact-info-icon"><i class="flaticon-telephone"></i></div>
-                        <!-- txt -->
-                        <div class="ul-footer-top-contact-info-txt">
-                            <span class="ul-footer-top-contact-info-label">Call Now</span>
-                            <h5 class="ul-footer-top-contact-info-address"><a href="tel:20866660112">+208-6666-0112</a></h5>
-                        </div>
-                    </div>
-
-                    <!-- single info -->
-                    <div class="ul-footer-top-contact-info">
-                        <!-- icon -->
-                        <div class="ul-footer-top-contact-info-icon"><i class="flaticon-mail"></i></div>
-                        <!-- txt -->
-                        <div class="ul-footer-top-contact-info-txt">
-                            <span class="ul-footer-top-contact-info-label">Email Us</span>
-                            <h5 class="ul-footer-top-contact-info-address"><a href="mailto:info@exmple.com">info@exmple.com</a></h5>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- footer middle -->
-        <div class="ul-footer-middle">
-            <div class="ul-container">
-                <div class="ul-footer-middle-wrapper wow animate__fadeInUp">
-                    <div class="ul-footer-about">
-                        <h3 class="ul-footer-widget-title">About Us</h3>
-                        <p class="ul-footer-about-txt">It is a long established fact that a reader will be distracted the road readable content of a page when looking at layout.</p>
-                        <a href="contact.html" class="ul-footer-about-btn">Contact us <i class="flaticon-top-right"></i></a>
-                    </div>
-
-                    <div class="ul-footer-widget">
-                        <h3 class="ul-footer-widget-title">Our Best Service</h3>
-
-                        <div class="ul-footer-widget-links">
-                            <a href="service-details.html">IT Management</a>
-                            <a href="service-details.html">SEO Optimization</a>
-                            <a href="service-details.html">Web Development</a>
-                            <a href="service-details.html">Cyber Security</a>
-                            <a href="service-details.html">Data Security</a>
-                        </div>
-                    </div>
-
-                    <div class="ul-footer-widget ul-footer-recent-posts">
-                        <h3 class="ul-footer-widget-title">Important Quick Link</h3>
-
-                        <div class="ul-footer-widget-links">
-                            <a href="about.html">About Us</a>
-                            <a href="services.html">Our Services</a>
-                            <a href="blog.html">Our Blogs</a>
-                            <a href="faq.html">FAQ'S</a>
-                            <a href="contact.html">Contact Us</a>
-                        </div>
-                    </div>
-
-                    <div class="ul-footer-widget ul-nwsltr-widget">
-                        <h3 class="ul-footer-widget-title">Contact Us</h3>
-                        <div class="ul-footer-widget-links">
-                            <span>Monday – Friday : <span class="colored">8am – 4pm</span></span>
-                            <span>Saturday : <span class="colored">8am – 12am</span></span>
-                        </div>
-                        <form action="#" class="ul-nwsltr-form">
-                            <div class="top">
-                                <input type="email" name="email" id="nwsltr-email" placeholder="Your Email Address" class="ul-nwsltr-input">
-                                <button type="submit"><i class="flaticon-next-1"></i></button>
-                            </div>
-
-                            <div class="agreement">
-                                <label for="nwsltr-agreement" class="ul-checkbox-wrapper">
-                                    <input type="checkbox" name="agreement" id="nwsltr-agreement" hidden>
-                                    <span class="ul-checkbox"><i class="flaticon-check-1"></i></span>
-                                    <span class="ul-checkbox-txt">I agree with the <a href="#">Privacy Policy</a></span>
-                                </label>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- footer bottom -->
-        <div class="ul-container">
-            <div class="ul-footer-bottom">
-                <div class="ul-footer-bottom-wrapper justify-content-center">
-                    <p class="copyright-txt">Copyright &copy;
-                        <script>document.write(new Date().getFullYear())</script> All rights reserved.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- vector -->
-        <div class="ul-footer-vectors">
-            <img src="assets/img/footer-vector-1.svg" alt="Footer Image" class="ul-footer-vector-1">
-            <img src="assets/img/footer-vector-2.svg" alt="Footer Image" class="ul-footer-vector-2">
-        </div>
-    </footer>
-    <!-- FOOTER SECTION END -->
-
-    <!-- libraries JS -->
-    <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-    <script src="assets/vendor/splide/splide.min.js"></script>
-    <script src="assets/vendor/splide/splide-extension-auto-scroll.min.js"></script>
-    <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-    <script src="assets/vendor/animate-wow/wow.min.js"></script>
-    <script src="assets/vendor/fslightbox/fslightbox.js"></script>
-
-    <!-- custom JS -->
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/tab.js"></script>
-    <script src="assets/js/accordion.js"></script>
-    <script src="assets/js/progressbar.js"></script>
+var f=document.getElementById('cf'),st=document.getElementById('st');
+function say(t,c){st.textContent=t;st.className='status '+c;}
+f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(f);
+  if(d.get('website')) return;                       // spam trap
+  if(!d.get('name').trim()||!/^\S+@\S+\.\S+$/.test(d.get('email'))||!d.get('message').trim()){
+    say('Please add your name, a valid email and a message.','err');return;
+  }
+  var url=f.dataset.endpoint;
+  if(url){                                           // set data-endpoint to your form handler
+    say('Sending…','');
+    fetch(url,{method:'POST',body:d,headers:{'Accept':'application/json'}})
+      .then(function(r){if(!r.ok)throw 0;say('Thank you. Your message has been sent.','ok');f.reset();})
+      .catch(function(){say('Could not send. Please email hello@digitalmeerut.com.','err');});
+  }else{                                             // fallback: open the visitor's email app
+    var body='Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\nPhone: '+d.get('phone')+'\n\n'+d.get('message');
+    location.href='mailto:hello@digitalmeerut.com?subject='+encodeURIComponent('['+d.get('topic')+'] from '+d.get('name'))+'&body='+encodeURIComponent(body);
+    say('Opening your email app to send the message.','ok');
+  }
+});
+</script>
 </body>
-
 </html>
