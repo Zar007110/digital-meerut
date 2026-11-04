@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Meerut – A magazine of stories, people and places</title>
+<meta name="description" content="Digital Meerut is a digital magazine celebrating the food, heritage, craft and people of Meerut.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Noto+Serif+Devanagari:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fcfbf9; --ink:#171a2b; --ink2:#5a6075; --ball:#c8312b; --willow:#e1b66f;
+  --sky:#e6edf7; --deep:#171a2b; --line:#e0e2ea; --card:#fff;
+  --head:"Noto Serif Devanagari",Georgia,serif; --body:"Mukta",system-ui,sans-serif;
+  --max:1200px; --gap:clamp(16px,2.6vw,32px);
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#10131f;--ink:#f3f4f9;--ink2:#a7aec6;--sky:#1a2136;--line:#2a3350;--card:#161b2c;--willow:#e8c786}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.65;font-size:17px}
+a{color:inherit;text-decoration:none}
+a:hover .ttl{color:var(--ball)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ball);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+h1,h2,h3,h4,.ttl{font-family:var(--head);line-height:1.25;font-weight:800}
+.meta{font-size:14px;color:var(--ink2)}
+.kicker{color:var(--ball);font-weight:700;font-size:14px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;font-size:clamp(21px,4.5vw,28px);letter-spacing:-.5px}
+.ball{width:34px;height:34px;border-radius:50%;background:var(--ball);position:relative;flex:none}
+.ball::before,.ball::after{content:"";position:absolute;left:5px;right:5px;border-top:2px dashed #fff}
+.ball::before{top:11px}.ball::after{top:20px}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a{font-weight:500;font-size:16px;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--ball)}
+.subscribe{background:var(--ink);color:var(--paper);padding:9px 20px;border-radius:99px;font-weight:700;font-size:15px}
+.subscribe:hover{background:var(--ball);color:#fff}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;color:var(--ink);cursor:pointer}
+
+/* art blocks (replace with real photos) */
+.art{position:relative;overflow:hidden;background:linear-gradient(155deg,var(--c1),var(--c2));display:block;aspect-ratio:4/3}
+.art::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 18%,rgba(255,255,255,.3),transparent 48%)}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art svg{position:absolute;right:-8%;bottom:-14%;width:60%;opacity:.2;fill:#fff}
+.a1{--c1:#1b2a52;--c2:#3b5aa8}.a2{--c1:#a62a22;--c2:#e56a3d}.a3{--c1:#146050;--c2:#43a584}
+.a4{--c1:#5b3a8c;--c2:#a075d6}.a5{--c1:#8a5719;--c2:#e0a850}.a6{--c1:#1c5f8c;--c2:#52b4da}
+
+/* cover */
+.cover{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--gap);align-items:stretch;padding:var(--gap) 0}
+.cover .art{aspect-ratio:auto;min-height:clamp(320px,52vw,600px);border-radius:4px}
+.cover-text{display:flex;flex-direction:column;justify-content:center;padding:clamp(8px,3vw,40px) 0}
+.issue{display:inline-block;background:var(--willow);color:#1a1a1a;font-weight:700;font-size:14px;padding:4px 14px;border-radius:99px;align-self:flex-start;margin-bottom:18px}
+.cover h1{font-size:clamp(34px,6.4vw,66px);letter-spacing:-1.2px;margin-bottom:18px}
+.cover p.lede{font-size:clamp(17px,2.2vw,20px);color:var(--ink2);max-width:46ch}
+.btn{display:inline-block;margin-top:24px;align-self:flex-start;background:var(--ball);color:#fff;padding:12px 26px;border-radius:99px;font-weight:700}
+.btn:hover{background:#a8231d}
+
+.stitch{border-top:3px dashed var(--ball);opacity:.8}
+
+/* contents */
+.contents{display:grid;grid-template-columns:200px 1fr;gap:var(--gap);padding:clamp(28px,5vw,56px) 0}
+.contents h2{font-size:clamp(24px,4vw,32px)}
+.contents ol{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 var(--gap);counter-reset:p}
+.contents li{counter-increment:p;display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.contents li::before{content:counter(p);font-family:var(--head);font-weight:800;color:var(--ball);min-width:22px}
+.contents a{font-weight:500}.contents a:hover{color:var(--ball)}
+
+/* section head */
+.sh{margin:clamp(40px,7vw,80px) 0 24px;max-width:640px}
+.sh h2{font-size:clamp(28px,5vw,44px);letter-spacing:-.6px}
+.sh p{color:var(--ink2);margin-top:8px}
+
+/* features: asymmetric */
+.feat{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)}
+.f1{grid-column:span 7}.f2{grid-column:span 5}.f3,.f4,.f5{grid-column:span 4}
+.fcard .art{border-radius:4px;aspect-ratio:3/2}
+.f1 .art{aspect-ratio:16/10}
+.fcard .kicker{display:block;margin:14px 0 4px}
+.fcard .ttl{font-size:clamp(20px,2.6vw,26px);margin-bottom:6px}
+.f1 .ttl{font-size:clamp(26px,3.6vw,38px)}
+.fcard p.sum{color:var(--ink2);font-size:16px}
+
+/* quote */
+.quote{margin:clamp(44px,8vw,90px) auto;max-width:860px;text-align:center}
+.quote blockquote{font-family:var(--head);font-weight:600;font-size:clamp(24px,4.4vw,40px);line-height:1.35}
+.quote cite{display:block;margin-top:16px;font-style:normal;color:var(--ink2);font-size:15px}
+
+/* photo essay strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.strip .art{aspect-ratio:3/4;border-radius:4px}
+.strip a:nth-child(even){margin-top:28px}
+
+/* people */
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.person{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;background:var(--sky);padding:18px;border-radius:12px}
+.person .art{aspect-ratio:1;border-radius:50%}
+.person h3{font-size:19px}
+
+/* subscribe band */
+.band{margin-top:clamp(44px,8vw,90px);background:var(--deep);color:#fff;padding:clamp(34px,6vw,64px) 0}
+.band .wrap{display:flex;gap:28px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.band h2{font-size:clamp(26px,4.6vw,40px);max-width:16ch}
+.band p{color:#d5dbee;margin-top:8px}
+.band form{display:flex;gap:8px;flex:1 1 340px;max-width:480px}
+.band input{flex:1;min-width:0;padding:13px 18px;border-radius:99px;border:0;font:inherit;background:#fff;color:#171a2b}
+.band button{padding:13px 24px;border-radius:99px;border:0;background:var(--ball);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+
+footer{background:var(--paper);padding:44px 0 26px;font-size:15px;color:var(--ink2)}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:var(--gap)}
+footer h4{color:var(--ink);font-size:16px;margin-bottom:10px}
+footer li{list-style:none;margin:6px 0}
+footer a:hover{color:var(--ball)}
+.copy{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;font-size:13px}
+
+@media (max-width:980px){
+  nav{display:none;position:absolute;left:0;right:0;top:68px;background:var(--paper);border-bottom:1px solid var(--line);padding:8px clamp(16px,3vw,32px) 18px}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:0}
+  nav a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+  .menu-btn{display:block}
+  .cover,.contents{grid-template-columns:1fr}
+  .cover .art{min-height:300px}
+  .f1,.f2{grid-column:span 12}.f3,.f4,.f5{grid-column:span 6}
+  .people{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .subscribe{display:none}
+  .contents ol{grid-template-columns:1fr}
+  .f3,.f4,.f5{grid-column:span 12}
+  .strip{grid-template-columns:repeat(2,1fr)}
+  .band form{flex-direction:column;max-width:none}
+  .fgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap bar">
+  <a class="logo" href="#" aria-label="Digital Meerut home"><span class="ball" aria-hidden="true"></span>Digital Meerut</a>
+  <nav id="nav" aria-label="Main"><ul>
+   <li><a href="#features">Features</a></li><li><a href="#food">Food</a></li><li><a href="#heritage">Heritage</a></li>
+   <li><a href="#craft">Craft</a></li><li><a href="#people">People</a></li><li><a href="#issues">Issues</a></li>
+  </ul></nav>
+  <a class="subscribe" href="#subscribe">Subscribe</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav" id="mb">Menu</button>
+ </div>
+</header>
+
+<main>
+ <section class="wrap cover" aria-label="Current issue">
+  <a href="#features" class="art a2" aria-label="Read the cover story"><img src="images/cover.jpg" alt="Cricket bats and balls in a Meerut workshop" loading="lazy" onerror="this.remove()"></a>
+  <div class="cover-text">
+   <span class="issue">Issue 12 · Winter</span>
+   <h1>The city that makes the game</h1>
+   <p class="lede">Inside the workshops, lanes and kitchens of Meerut: a season of stories about craft, memory and the people who keep a city alive.</p>
+   <a class="btn" href="#features">Read the cover story</a>
+  </div>
+ </section>
+ <div class="stitch"></div>
+
+ <section class="wrap contents" aria-label="In this issue">
+  <h2>In this issue</h2>
+  <ol>
+   <li><a href="#features">The willow trail: how a bat is born</a></li>
+   <li><a href="#food">A winter guide to Meerut’s sweets</a></li>
+   <li><a href="#heritage">Walking the old city after dark</a></li>
+   <li><a href="#craft">Hands that stitch a thousand balls</a></li>
+   <li><a href="#people">Six Meerut makers to know</a></li>
+   <li><a href="#issues">Back issues and reading lists</a></li>
+  </ol>
+ </section>
+
+ <section class="wrap" id="features">
+  <div class="sh"><h2>Featured stories</h2><p>Long reads and photo stories from this season.</p></div>
+  <div class="feat">
+   <article class="fcard f1"><a href="#"><span class="art a2"><img src="images/willow-bat.jpg" alt="Craftsman shaping a willow cricket bat" loading="lazy" onerror="this.remove()"></span><span class="kicker">Cover story</span><h3 class="ttl">The willow trail: how a Meerut bat is born</h3><p class="sum">Follow one piece of willow from a cold-store log to a finished blade, and meet the family that has shaped it for four generations.</p><p class="meta">18 min read</p></a></article>
+   <article class="fcard f2" id="food"><a href="#"><span class="art a5"><img src="images/sweets.jpg" alt="Winter sweets at a Meerut mithai shop" loading="lazy" onerror="this.remove()"></span><span class="kicker">Food</span><h3 class="ttl">A winter guide to Meerut’s sweets</h3><p class="sum">Gajak, revdi and the shops locals queue for.</p><p class="meta">9 min read</p></a></article>
+   <article class="fcard f3" id="heritage"><a href="#"><span class="art a1"><img src="images/old-city.jpg" alt="Old city lane in Meerut at dusk" loading="lazy" onerror="this.remove()"></span><span class="kicker">Heritage</span><h3 class="ttl">Walking the old city after dark</h3><p class="sum">Lanes, gates and the stories behind them.</p></a></article>
+   <article class="fcard f4" id="craft"><a href="#"><span class="art a3"><img src="images/ball-stitching.jpg" alt="Hands stitching a leather cricket ball" loading="lazy" onerror="this.remove()"></span><span class="kicker">Craft</span><h3 class="ttl">Hands that stitch a thousand balls</h3><p class="sum">A day inside a leather workshop.</p></a></article>
+   <article class="fcard f5"><a href="#"><span class="art a4"><img src="images/sunday-market.jpg" alt="Vendors at the Sunday market" loading="lazy" onerror="this.remove()"></span><span class="kicker">Photo essay</span><h3 class="ttl">Faces of the Sunday market</h3><p class="sum">Twelve portraits, twelve stalls.</p></a></article>
+  </div>
+ </section>
+
+ <section class="wrap quote" aria-label="Quote">
+  <blockquote>“Every ball that leaves this city has someone’s thumbprint on its seam.”</blockquote>
+  <cite>A workshop owner in Meerut’s sports market</cite>
+ </section>
+
+ <section class="wrap" aria-label="Photo essay">
+  <div class="sh"><h2>Meerut in frames</h2><p>A visual journey through the city’s lanes, markets and rooftops.</p></div>
+  <div class="strip">
+   <a class="art a6" href="#" aria-label="Rooftops at dusk"><img src="images/frame-rooftops.jpg" alt="Rooftops of Meerut at dusk" loading="lazy" onerror="this.remove()"></a>
+   <a class="art a2" href="#" aria-label="The seam"><img src="images/frame-seam.jpg" alt="Close-up of a cricket ball seam" loading="lazy" onerror="this.remove()"></a>
+   <a class="art a5" href="#" aria-label="Sweet shop"><img src="images/frame-sweetshop.jpg" alt="Sweet shop counter" loading="lazy" onerror="this.remove()"></a>
+   <a class="art a3" href="#" aria-label="Morning market"><img src="images/frame-market.jpg" alt="Morning market in Meerut" loading="lazy" onerror="this.remove()"></a>
+  </div>
+ </section>
+
+ <section class="wrap" id="people">
+  <div class="sh"><h2>People of Meerut</h2><p>Makers, cooks and storytellers worth knowing.</p></div>
+  <div class="people">
+   <a class="person" href="#"><span class="art a1"><img src="images/person-batmaker.jpg" alt="Portrait of a bat maker" loading="lazy" onerror="this.remove()"></span><span><h3 class="ttl">The bat maker</h3><p class="meta">Third-generation craftsman</p></span></a>
+   <a class="person" href="#"><span class="art a5"><img src="images/person-sweetmaster.jpg" alt="Portrait of a sweet maker" loading="lazy" onerror="this.remove()"></span><span><h3 class="ttl">The sweet master</h3><p class="meta">Keeper of a 90-year recipe</p></span></a>
+   <a class="person" href="#"><span class="art a4"><img src="images/person-historian.jpg" alt="Portrait of a city historian" loading="lazy" onerror="this.remove()"></span><span><h3 class="ttl">The city historian</h3><p class="meta">Collector of old lanes</p></span></a>
+  </div>
+ </section>
+
+ <section class="band" id="subscribe">
+  <div class="wrap">
+   <div><h2>Get each issue in your inbox</h2><p>One issue a month. No spam, ever.</p></div>
+   <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed';">
+    <input type="email" required placeholder="Your email address" aria-label="Email address">
+    <button type="submit">Subscribe</button>
+   </form>
+  </div>
+ </section>
+</main>
+
+<footer id="issues">
+ <div class="wrap">
+  <div class="fgrid">
+   <div><h4>Digital Meerut</h4><p>A digital magazine of stories, people and places from Meerut.</p></div>
+   <div><h4>Read</h4><ul><li><a href="#features">Features</a></li><li><a href="#food">Food</a></li><li><a href="#heritage">Heritage</a></li><li><a href="#craft">Craft</a></li></ul></div>
+   <div><h4>Magazine</h4><ul><li><a href="#">About</a></li><li><a href="#">Back issues</a></li><li><a href="#">Write for us</a></li><li><a href="#">Advertise</a></li></ul></div>
+   <div><h4>Follow</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">YouTube</a></li><li><a href="#">WhatsApp channel</a></li></ul></div>
+  </div>
+  <p class="copy">© <span id="yr"></span> Digitalmeerut.com. All rights reserved.</p>
+ </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+var mb=document.getElementById('mb'),nav=document.getElementById('nav');
+mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded','false');}});
+</script>
+</body>
+</html>
