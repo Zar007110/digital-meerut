@@ -1,247 +1,39 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Digital Meerut – A magazine of stories, people and places</title>
-<meta name="description" content="Digital Meerut is a digital magazine celebrating the food, heritage, craft and people of Meerut.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Noto+Serif+Devanagari:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --paper:#fcfbf9; --ink:#171a2b; --ink2:#5a6075; --ball:#c8312b; --willow:#e1b66f;
-  --sky:#e6edf7; --deep:#171a2b; --line:#e0e2ea; --card:#fff;
-  --head:"Noto Serif Devanagari",Georgia,serif; --body:"Mukta",system-ui,sans-serif;
-  --max:1200px; --gap:clamp(16px,2.6vw,32px);
-}
-@media (prefers-color-scheme:dark){
-  :root{--paper:#10131f;--ink:#f3f4f9;--ink2:#a7aec6;--sky:#1a2136;--line:#2a3350;--card:#161b2c;--willow:#e8c786}
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.65;font-size:17px}
-a{color:inherit;text-decoration:none}
-a:hover .ttl{color:var(--ball)}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ball);outline-offset:3px}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(16px,3vw,32px)}
-h1,h2,h3,h4,.ttl{font-family:var(--head);line-height:1.25;font-weight:800}
-.meta{font-size:14px;color:var(--ink2)}
-.kicker{color:var(--ball);font-weight:700;font-size:14px}
-
-/* header */
-header.top{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;font-size:clamp(21px,4.5vw,28px);letter-spacing:-.5px}
-.ball{width:34px;height:34px;border-radius:50%;background:var(--ball);position:relative;flex:none}
-.ball::before,.ball::after{content:"";position:absolute;left:5px;right:5px;border-top:2px dashed #fff}
-.ball::before{top:11px}.ball::after{top:20px}
-nav ul{display:flex;gap:26px;list-style:none}
-nav a{font-weight:500;font-size:16px;padding:6px 0;border-bottom:2px solid transparent}
-nav a:hover{border-color:var(--ball)}
-.subscribe{background:var(--ink);color:var(--paper);padding:9px 20px;border-radius:99px;font-weight:700;font-size:15px}
-.subscribe:hover{background:var(--ball);color:#fff}
-.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;color:var(--ink);cursor:pointer}
-
-/* art blocks (replace with real photos) */
-.art{position:relative;overflow:hidden;background:linear-gradient(155deg,var(--c1),var(--c2));display:block;aspect-ratio:4/3}
-.art::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 18%,rgba(255,255,255,.3),transparent 48%)}
-.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.art svg{position:absolute;right:-8%;bottom:-14%;width:60%;opacity:.2;fill:#fff}
-.a1{--c1:#1b2a52;--c2:#3b5aa8}.a2{--c1:#a62a22;--c2:#e56a3d}.a3{--c1:#146050;--c2:#43a584}
-.a4{--c1:#5b3a8c;--c2:#a075d6}.a5{--c1:#8a5719;--c2:#e0a850}.a6{--c1:#1c5f8c;--c2:#52b4da}
-
-/* cover */
-.cover{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--gap);align-items:stretch;padding:var(--gap) 0}
-.cover .art{aspect-ratio:auto;min-height:clamp(320px,52vw,600px);border-radius:4px}
-.cover-text{display:flex;flex-direction:column;justify-content:center;padding:clamp(8px,3vw,40px) 0}
-.issue{display:inline-block;background:var(--willow);color:#1a1a1a;font-weight:700;font-size:14px;padding:4px 14px;border-radius:99px;align-self:flex-start;margin-bottom:18px}
-.cover h1{font-size:clamp(34px,6.4vw,66px);letter-spacing:-1.2px;margin-bottom:18px}
-.cover p.lede{font-size:clamp(17px,2.2vw,20px);color:var(--ink2);max-width:46ch}
-.btn{display:inline-block;margin-top:24px;align-self:flex-start;background:var(--ball);color:#fff;padding:12px 26px;border-radius:99px;font-weight:700}
-.btn:hover{background:#a8231d}
-
-.stitch{border-top:3px dashed var(--ball);opacity:.8}
-
-/* contents */
-.contents{display:grid;grid-template-columns:200px 1fr;gap:var(--gap);padding:clamp(28px,5vw,56px) 0}
-.contents h2{font-size:clamp(24px,4vw,32px)}
-.contents ol{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 var(--gap);counter-reset:p}
-.contents li{counter-increment:p;display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.contents li::before{content:counter(p);font-family:var(--head);font-weight:800;color:var(--ball);min-width:22px}
-.contents a{font-weight:500}.contents a:hover{color:var(--ball)}
-
-/* section head */
-.sh{margin:clamp(40px,7vw,80px) 0 24px;max-width:640px}
-.sh h2{font-size:clamp(28px,5vw,44px);letter-spacing:-.6px}
-.sh p{color:var(--ink2);margin-top:8px}
-
-/* features: asymmetric */
-.feat{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)}
-.f1{grid-column:span 7}.f2{grid-column:span 5}.f3,.f4,.f5{grid-column:span 4}
-.fcard .art{border-radius:4px;aspect-ratio:3/2}
-.f1 .art{aspect-ratio:16/10}
-.fcard .kicker{display:block;margin:14px 0 4px}
-.fcard .ttl{font-size:clamp(20px,2.6vw,26px);margin-bottom:6px}
-.f1 .ttl{font-size:clamp(26px,3.6vw,38px)}
-.fcard p.sum{color:var(--ink2);font-size:16px}
-
-/* quote */
-.quote{margin:clamp(44px,8vw,90px) auto;max-width:860px;text-align:center}
-.quote blockquote{font-family:var(--head);font-weight:600;font-size:clamp(24px,4.4vw,40px);line-height:1.35}
-.quote cite{display:block;margin-top:16px;font-style:normal;color:var(--ink2);font-size:15px}
-
-/* photo essay strip */
-.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.strip .art{aspect-ratio:3/4;border-radius:4px}
-.strip a:nth-child(even){margin-top:28px}
-
-/* people */
-.people{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
-.person{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;background:var(--sky);padding:18px;border-radius:12px}
-.person .art{aspect-ratio:1;border-radius:50%}
-.person h3{font-size:19px}
-
-/* subscribe band */
-.band{margin-top:clamp(44px,8vw,90px);background:var(--deep);color:#fff;padding:clamp(34px,6vw,64px) 0}
-.band .wrap{display:flex;gap:28px;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.band h2{font-size:clamp(26px,4.6vw,40px);max-width:16ch}
-.band p{color:#d5dbee;margin-top:8px}
-.band form{display:flex;gap:8px;flex:1 1 340px;max-width:480px}
-.band input{flex:1;min-width:0;padding:13px 18px;border-radius:99px;border:0;font:inherit;background:#fff;color:#171a2b}
-.band button{padding:13px 24px;border-radius:99px;border:0;background:var(--ball);color:#fff;font:inherit;font-weight:700;cursor:pointer}
-
-footer{background:var(--paper);padding:44px 0 26px;font-size:15px;color:var(--ink2)}
-.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:var(--gap)}
-footer h4{color:var(--ink);font-size:16px;margin-bottom:10px}
-footer li{list-style:none;margin:6px 0}
-footer a:hover{color:var(--ball)}
-.copy{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;font-size:13px}
-
-@media (max-width:980px){
-  nav{display:none;position:absolute;left:0;right:0;top:68px;background:var(--paper);border-bottom:1px solid var(--line);padding:8px clamp(16px,3vw,32px) 18px}
-  nav.open{display:block}
-  nav ul{flex-direction:column;gap:0}
-  nav a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
-  .menu-btn{display:block}
-  .cover,.contents{grid-template-columns:1fr}
-  .cover .art{min-height:300px}
-  .f1,.f2{grid-column:span 12}.f3,.f4,.f5{grid-column:span 6}
-  .people{grid-template-columns:1fr}
-  .fgrid{grid-template-columns:1fr 1fr}
-}
-@media (max-width:620px){
-  body{font-size:16px}
-  .subscribe{display:none}
-  .contents ol{grid-template-columns:1fr}
-  .f3,.f4,.f5{grid-column:span 12}
-  .strip{grid-template-columns:repeat(2,1fr)}
-  .band form{flex-direction:column;max-width:none}
-  .fgrid{grid-template-columns:1fr}
-}
-</style>
-</head>
-<body>
-
-<header class="top">
- <div class="wrap bar">
-  <a class="logo" href="#" aria-label="Digital Meerut home"><span class="ball" aria-hidden="true"></span>Digital Meerut</a>
-  <nav id="nav" aria-label="Main"><ul>
-   <li><a href="#features">Features</a></li><li><a href="#food">Food</a></li><li><a href="#heritage">Heritage</a></li>
-   <li><a href="#craft">Craft</a></li><li><a href="#people">People</a></li><li><a href="contact.html">Contact</a></li>
-  </ul></nav>
-  <a class="subscribe" href="#subscribe">Subscribe</a>
-  <button class="menu-btn" aria-expanded="false" aria-controls="nav" id="mb">Menu</button>
- </div>
-</header>
-
-<main>
- <section class="wrap cover" aria-label="Current issue">
-  <a href="#features" class="art a2" aria-label="Read the cover story"><img src="images/cover.jpg" alt="Cricket bats and balls in a Meerut workshop" loading="lazy" onerror="this.remove()"></a>
-  <div class="cover-text">
-   <span class="issue">Issue 12 · Winter</span>
-   <h1>The city that makes the game</h1>
-   <p class="lede">Inside the workshops, lanes and kitchens of Meerut: a season of stories about craft, memory and the people who keep a city alive.</p>
-   <a class="btn" href="#features">Read the cover story</a>
+<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Digital Meerut | Website Designing, GST & E-Stamp Services in Meerut</title><meta name="description" content="Digital Meerut offers professional website designing, GST return filing assistance, income tax return support and e-stamp services in Mangal Pandey Nagar, Meerut. Call 8755525625."><meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#0a1d43"><link rel="canonical" href="https://digitalmeerut.com/"><meta property="og:type" content="website"><meta property="og:title" content="Digital Meerut | Digital & Documentation Services"><meta property="og:description" content="Website designing, GST and income tax return assistance, and e-stamp services in Meerut."><meta property="og:image" content="https://digitalmeerut.com/assets/website-designing-meerut.webp"><link rel="stylesheet" href="styles.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Digital Meerut","telephone":"+91-8755525625","url":"https://digitalmeerut.com/","image":"https://digitalmeerut.com/assets/website-designing-meerut.webp","address":{"@type":"PostalAddress","addressLocality":"Meerut","addressRegion":"Uttar Pradesh","addressCountry":"IN"},"areaServed":{"@type":"City","name":"Meerut"},"knowsAbout":["Website design and development","GST return filing assistance","Income tax return assistance","E-stamp services"]}</script></head><body>
+<div class="topbar"><div class="container"><span>Local digital & documentation support in Meerut</span><span>Call us: <a href="tel:+918755525625">+91 87555 25625</a></span></div></div><header class="header"><div class="container nav"><a class="brand" href="index.html"><span class="brand-mark">D</span><span>Digital Meerut<small>DESIGN • DOCUMENTS • DIGITAL</small></span></a><button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button><nav class="navlinks"><a class="active" href="index.html">Home</a><a href="website-designing-meerut.html">Website Designing</a><a href="gst-income-tax-meerut.html">GST & Income Tax</a><a href="e-stamp-meerut.html">E-Stamp</a><a href="contact.html">Contact</a></nav><a class="btn nav-cta" href="https://wa.me/918755525625?text=Hello%20Digital%20Meerut%2C%20I%20need%20assistance." target="_blank" rel="noopener">Get in Touch ↗</a></div></header>
+<main><section class="home-carousel" aria-label="Digital Meerut services">
+<div class="carousel-shell">
+  <div class="carousel-track" id="serviceCarousel">
+    <article class="carousel-slide is-active" aria-hidden="false">
+      <a href="website-designing-meerut.html" class="carousel-banner-link" aria-label="Explore website designing services in Meerut">
+        <img src="assets/website-designing-meerut.webp" alt="Website designing services in Meerut - responsive, modern website design" width="1600" height="900" fetchpriority="high">
+      </a>
+      <div class="carousel-caption"><span class="carousel-kicker">DIGITAL MEERUT · WEBSITE DESIGN</span><h1>Websites that make your business <span>stand out.</span></h1><p>Modern, responsive websites designed for businesses in Meerut.</p><a class="btn" href="website-designing-meerut.html">Explore Website Designing <span aria-hidden="true">→</span></a></div>
+    </article>
+    <article class="carousel-slide" aria-hidden="true">
+      <a href="gst-income-tax-meerut.html" class="carousel-banner-link" aria-label="Explore GST and income tax assistance in Meerut">
+        <img src="assets/gst-income-tax-meerut.webp" alt="GST return filing and income tax return assistance in Meerut" width="1672" height="941" loading="lazy">
+      </a>
+      <div class="carousel-caption"><span class="carousel-kicker">DIGITAL MEERUT · TAX SUPPORT</span><h2>GST & Income Tax assistance in Meerut.</h2><p>Filing guidance, GST-related support and consultation assistance.</p><a class="btn" href="gst-income-tax-meerut.html">Explore GST & Income Tax <span aria-hidden="true">→</span></a></div>
+    </article>
+    <article class="carousel-slide" aria-hidden="true">
+      <a href="e-stamp-meerut.html" class="carousel-banner-link" aria-label="Explore e-stamp assistance in Meerut">
+        <img src="assets/e-stamp-meerut.webp" alt="E-stamp vendor in Mangal Pandey Nagar, Meerut" width="1600" height="800" loading="lazy">
+      </a>
+      <div class="carousel-caption"><span class="carousel-kicker">DIGITAL MEERUT · E-STAMP</span><h2>E-Stamp assistance in Mangal Pandey Nagar.</h2><p>Contact us to confirm your document and stamp requirements before visiting.</p><a class="btn" href="e-stamp-meerut.html">Explore E-Stamp Services <span aria-hidden="true">→</span></a></div>
+    </article>
   </div>
- </section>
- <div class="stitch"></div>
-
- <section class="wrap contents" aria-label="In this issue">
-  <h2>In this issue</h2>
-  <ol>
-   <li><a href="#features">The willow trail: how a bat is born</a></li>
-   <li><a href="#food">A winter guide to Meerut’s sweets</a></li>
-   <li><a href="#heritage">Walking the old city after dark</a></li>
-   <li><a href="#craft">Hands that stitch a thousand balls</a></li>
-   <li><a href="#people">Six Meerut makers to know</a></li>
-   <li><a href="#issues">Back issues and reading lists</a></li>
-  </ol>
- </section>
-
- <section class="wrap" id="features">
-  <div class="sh"><h2>Featured stories</h2><p>Long reads and photo stories from this season.</p></div>
-  <div class="feat">
-   <article class="fcard f1"><a href="#"><span class="art a2"><img src="images/willow-bat.jpg" alt="Craftsman shaping a willow cricket bat" loading="lazy" onerror="this.remove()"></span><span class="kicker">Cover story</span><h3 class="ttl">The willow trail: how a Meerut bat is born</h3><p class="sum">Follow one piece of willow from a cold-store log to a finished blade, and meet the family that has shaped it for four generations.</p><p class="meta">18 min read</p></a></article>
-   <article class="fcard f2" id="food"><a href="#"><span class="art a5"><img src="images/sweets.jpg" alt="Winter sweets at a Meerut mithai shop" loading="lazy" onerror="this.remove()"></span><span class="kicker">Food</span><h3 class="ttl">A winter guide to Meerut’s sweets</h3><p class="sum">Gajak, revdi and the shops locals queue for.</p><p class="meta">9 min read</p></a></article>
-   <article class="fcard f3" id="heritage"><a href="#"><span class="art a1"><img src="images/old-city.jpg" alt="Old city lane in Meerut at dusk" loading="lazy" onerror="this.remove()"></span><span class="kicker">Heritage</span><h3 class="ttl">Walking the old city after dark</h3><p class="sum">Lanes, gates and the stories behind them.</p></a></article>
-   <article class="fcard f4" id="craft"><a href="#"><span class="art a3"><img src="images/ball-stitching.jpg" alt="Hands stitching a leather cricket ball" loading="lazy" onerror="this.remove()"></span><span class="kicker">Craft</span><h3 class="ttl">Hands that stitch a thousand balls</h3><p class="sum">A day inside a leather workshop.</p></a></article>
-   <article class="fcard f5"><a href="#"><span class="art a4"><img src="images/sunday-market.jpg" alt="Vendors at the Sunday market" loading="lazy" onerror="this.remove()"></span><span class="kicker">Photo essay</span><h3 class="ttl">Faces of the Sunday market</h3><p class="sum">Twelve portraits, twelve stalls.</p></a></article>
+  <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous banner">‹</button>
+  <button class="carousel-arrow carousel-next" type="button" aria-label="Next banner">›</button>
+  <div class="carousel-controls" aria-label="Choose a service banner">
+    <button type="button" class="carousel-dot is-active" aria-label="Show website designing banner" aria-current="true"></button>
+    <button type="button" class="carousel-dot" aria-label="Show GST and income tax banner"></button>
+    <button type="button" class="carousel-dot" aria-label="Show e-stamp banner"></button>
   </div>
- </section>
-
- <section class="wrap quote" aria-label="Quote">
-  <blockquote>“Every ball that leaves this city has someone’s thumbprint on its seam.”</blockquote>
-  <cite>A workshop owner in Meerut’s sports market</cite>
- </section>
-
- <section class="wrap" aria-label="Photo essay">
-  <div class="sh"><h2>Meerut in frames</h2><p>A visual journey through the city’s lanes, markets and rooftops.</p></div>
-  <div class="strip">
-   <a class="art a6" href="#" aria-label="Rooftops at dusk"><img src="images/frame-rooftops.jpg" alt="Rooftops of Meerut at dusk" loading="lazy" onerror="this.remove()"></a>
-   <a class="art a2" href="#" aria-label="The seam"><img src="images/frame-seam.jpg" alt="Close-up of a cricket ball seam" loading="lazy" onerror="this.remove()"></a>
-   <a class="art a5" href="#" aria-label="Sweet shop"><img src="images/frame-sweetshop.jpg" alt="Sweet shop counter" loading="lazy" onerror="this.remove()"></a>
-   <a class="art a3" href="#" aria-label="Morning market"><img src="images/frame-market.jpg" alt="Morning market in Meerut" loading="lazy" onerror="this.remove()"></a>
-  </div>
- </section>
-
- <section class="wrap" id="people">
-  <div class="sh"><h2>People of Meerut</h2><p>Makers, cooks and storytellers worth knowing.</p></div>
-  <div class="people">
-   <a class="person" href="#"><span class="art a1"><img src="images/person-batmaker.jpg" alt="Portrait of a bat maker" loading="lazy" onerror="this.remove()"></span><span><h3 class="ttl">The bat maker</h3><p class="meta">Third-generation craftsman</p></span></a>
-   <a class="person" href="#"><span class="art a5"><img src="images/person-sweetmaster.jpg" alt="Portrait of a sweet maker" loading="lazy" onerror="this.remove()"></span><span><h3 class="ttl">The sweet master</h3><p class="meta">Keeper of a 90-year recipe</p></span></a>
-   <a class="person" href="#"><span class="art a4"><img src="images/person-historian.jpg" alt="Portrait of a city historian" loading="lazy" onerror="this.remove()"></span><span><h3 class="ttl">The city historian</h3><p class="meta">Collector of old lanes</p></span></a>
-  </div>
- </section>
-
- <section class="band" id="subscribe">
-  <div class="wrap">
-   <div><h2>Get each issue in your inbox</h2><p>One issue a month. No spam, ever.</p></div>
-   <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed';">
-    <input type="email" required placeholder="Your email address" aria-label="Email address">
-    <button type="submit">Subscribe</button>
-   </form>
-  </div>
- </section>
-</main>
-
-<footer id="issues">
- <div class="wrap">
-  <div class="fgrid">
-   <div><h4>Digital Meerut</h4><p>A digital magazine of stories, people and places from Meerut.</p></div>
-   <div><h4>Read</h4><ul><li><a href="#features">Features</a></li><li><a href="#food">Food</a></li><li><a href="#heritage">Heritage</a></li><li><a href="#craft">Craft</a></li></ul></div>
-   <div><h4>Magazine</h4><ul><li><a href="#">About</a></li><li><a href="#">Back issues</a></li><li><a href="contact.html">Write for us</a></li><li><a href="contact.html">Advertise</a></li></ul></div>
-   <div><h4>Follow</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">YouTube</a></li><li><a href="#">WhatsApp channel</a></li></ul></div>
-  </div>
-  <p class="copy">© <span id="yr"></span> Digitalmeerut.com. All rights reserved.</p>
- </div>
-</footer>
-
-<script>
-document.getElementById('yr').textContent=new Date().getFullYear();
-var mb=document.getElementById('mb'),nav=document.getElementById('nav');
-mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
-nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded','false');}});
-</script>
-</body>
-</html>
+</div>
+</section>
+<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">What we do</span><h2>Practical services for people and businesses in Meerut</h2><p>Choose the service you need. Each service has its own dedicated support and information page.</p></div><div class="cards"><article class="service-card"><img src="assets/website-designing-meerut.webp" alt="Modern responsive website design service" loading="lazy" width="1600" height="900"><div class="service-content"><div class="mini-icon">⌘</div><h3>Website Designing</h3><p>Modern, responsive and search-friendly websites designed to present your business professionally and help customers reach you.</p><a class="arrow-link" href="website-designing-meerut.html">Explore website services <span>→</span></a></div></article><article class="service-card"><img src="assets/gst-income-tax-meerut.webp" alt="GST and income tax return filing assistance" loading="lazy" width="1600" height="800"><div class="service-content"><div class="mini-icon">▤</div><h3>GST & Income Tax</h3><p>Assistance with GST return filing, income tax return filing, GST-related matters, notices and consultation coordination.</p><a class="arrow-link" href="gst-income-tax-meerut.html">Explore tax services <span>→</span></a></div></article><article class="service-card"><img src="assets/e-stamp-meerut.webp" alt="E-stamp vendor service in Mangal Pandey Nagar Meerut" loading="lazy" width="1600" height="800"><div class="service-content"><div class="mini-icon">▧</div><h3>E-Stamp Services</h3><p>Convenient e-stamp assistance for customers in Mangal Pandey Nagar and across Meerut. Contact us to confirm requirements.</p><a class="arrow-link" href="e-stamp-meerut.html">Explore e-stamp services <span>→</span></a></div></article></div></div></section>
+<section class="section section-soft"><div class="container two-col"><div><span class="eyebrow">Why Digital Meerut</span><h2>Clear guidance. Useful solutions. Local support.</h2><p class="muted">Finding the right service should be straightforward. We bring digital services and documentation-related assistance together, with a focus on clear communication and helping you understand the next step.</p><ul class="bullets"><li>Easy phone and WhatsApp communication</li><li>Services for individuals, professionals and local businesses</li><li>Mobile-friendly website solutions</li><li>Support based in Meerut</li></ul><a class="btn" href="contact.html">Contact Digital Meerut →</a></div><div class="feature-panel"><span class="eyebrow" style="color:#a9c8ff">Our service promise</span><h2>Make your next step simpler.</h2><p>Tell us what you need. We’ll help you understand the service, the information required and the next step.</p><div class="feature-list"><div><span>✦</span>Responsive websites</div><div><span>✦</span>Tax filing assistance</div><div><span>✦</span>GST-related support</div><div><span>✦</span>E-stamp assistance</div></div></div></div></section>
+<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">Simple process</span><h2>Getting started is easy</h2><p>One quick conversation is enough to get the process moving.</p></div><div class="steps"><div class="step"><div class="step-no">STEP 01</div><h3>Tell us what you need</h3><p>Call or message us with your requirement and the service you are interested in.</p></div><div class="step"><div class="step-no">STEP 02</div><h3>Understand the process</h3><p>We’ll explain the information, documents or project details needed to proceed.</p></div><div class="step"><div class="step-no">STEP 03</div><h3>Move forward</h3><p>Confirm the scope and next steps before the work or assistance begins.</p></div></div></div></section>
+<section class="section section-soft"><div class="container"><div class="section-head"><span class="eyebrow">Common questions</span><h2>Frequently asked questions</h2></div><div class="faq"><details><summary>Which areas of Meerut do you serve?</summary><p>Digital Meerut is based around Mangal Pandey Nagar, Meerut. Contact us to confirm support for your locality or requirement.</p></details><details><summary>Do you design mobile-friendly business websites?</summary><p>Yes. Website projects are planned with responsive layouts so the content and navigation work across mobile phones, tablets and desktops.</p></details><details><summary>Can you help with GST and income tax returns?</summary><p>We provide assistance related to GST and income tax return filing. The exact service, eligibility and documents required depend on your case; contact us to discuss your requirement.</p></details><details><summary>What should I bring for e-stamp assistance?</summary><p>Requirements depend on the document and stamp duty details. Please contact us before visiting so we can guide you on the information to keep ready.</p></details><details><summary>How can I contact Digital Meerut?</summary><p>Call +91 87555 25625 or message us on WhatsApp using the contact button on this website.</p></details></div></div></section>
+<section class="section"><div class="container"><div class="cta-band"><div><h2>Have a requirement in Meerut?</h2><p>Speak with Digital Meerut and get clear guidance on the next step.</p></div><a class="btn" href="https://wa.me/918755525625?text=Hello%20Digital%20Meerut%2C%20I%20have%20a%20requirement." target="_blank" rel="noopener">Chat on WhatsApp ↗</a></div></div></section></main>
+<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><span class="brand-mark">D</span><span>Digital Meerut<small>DIGITAL • DOCUMENTS • DESIGN</small></span></a><p>Digital and documentation support for individuals and businesses in Meerut, Uttar Pradesh.</p></div><div><h4>Explore</h4><a href="index.html">Home</a><a href="website-designing-meerut.html">Website Designing</a><a href="gst-income-tax-meerut.html">GST & Income Tax</a><a href="e-stamp-meerut.html">E-Stamp Services</a></div><div><h4>Get in touch</h4><a href="tel:+918755525625">+91 87555 25625</a><a href="https://wa.me/918755525625" target="_blank" rel="noopener">WhatsApp</a><a href="contact.html">Contact page</a></div><div><h4>Location</h4><p>Mangal Pandey Nagar, Meerut, Uttar Pradesh, India</p><p>Contact us for directions and visiting details.</p></div></div><div class="copyright"><span>© <span id="year">2026</span> Digital Meerut. All rights reserved.</span><span>Serving Meerut, Uttar Pradesh</span></div></div></footer><a class="floating-wa" href="https://wa.me/918755525625?text=Hello%20Digital%20Meerut" aria-label="Chat with Digital Meerut on WhatsApp" target="_blank" rel="noopener">◉</a><div class="mobile-cta"><a class="btn" href="tel:+918755525625">☎ Call Now</a><a class="btn btn-yellow" href="https://wa.me/918755525625" target="_blank" rel="noopener">WhatsApp</a></div><script src="site.js"></script></body></html>
