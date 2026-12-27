@@ -13,7 +13,7 @@ Included pages
 
 IMPORTANT BEFORE PUBLISHING
 1. Confirm that the public business name is exactly "Digital Meerut". The name was inferred from the request.
-2. Confirm that +91 87555 25625 is the correct business contact number.
+2. Main business contact number: +91 74559 33353. Phone links, WhatsApp links and structured data use this number.
 3. Confirm the exact full postal address, shop/office number, PIN code, opening hours and whether customers can visit. Current content only uses Mangal Pandey Nagar, Meerut as shown in the supplied creative.
 4. Confirm the business website domain. Confirmed domain: https://digitalmeerut.com/. Canonical URLs, Open Graph URLs, structured data, robots.txt and sitemap.xml use this domain.
 5. Confirm the exact e-stamp service/authorisation and the tax filing services actually provided. Do not imply government affiliation or professional credentials that are not held. The copy deliberately says assistance and asks users to confirm case-specific requirements.
